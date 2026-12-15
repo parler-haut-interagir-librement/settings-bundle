@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=20407e64eb55e8276f9cea4bf7d006a0af8c33bb9ffd63e5f06a5c0531941dfc -->
+<!-- phil-dev source-sha256=5820f6548d97899428ca20925a4f5190ac0eb60534f23ca92aa71214ab00da6e -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,9 +7,40 @@ Tous les changements notables de `phil/settings-bundle` sont consignés dans ce 
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.3.0-alpha - 2026-12-15
 
-La prochaine version est la 0.2.3-alpha.
+### Sécurité
+
+- Refuse `easycorp/easyadmin-bundle` avant la 5.11.2 quand il est installé : la version de sécurité du 2026-12-15
+  corrige les avis sur les versions jusqu'à la 5.11.1, dont des actions personnalisées et des formulaires imbriqués qui
+  passent outre `setEntityPermission()` ou les voteurs `EA_ACCESS_ENTITY`, la recherche, les filtres et le tri qui
+  lisent des champs restreints, et des fichiers téléversés enregistrés sous une extension exécutable ou HTML. Les 22
+  avis du 2026-12-15, tous corrigés par la 5.11.2 : `GHSA-6f79-wg5c-74vr` et `GHSA-cvr9-v475-4f6g` (élevés) ;
+  `GHSA-3cr4-466w-9j8g`, `GHSA-3mpj-pg6f-9x92`, `GHSA-56hr-3hgv-4vhj`, `GHSA-5gf3-4xf8-c4gv`, `GHSA-7cqh-6xmc-mc82`,
+  `GHSA-7jxc-c45j-363w`, `GHSA-8g6j-953x-4wh6`, `GHSA-8p36-cxcp-xg24`, `GHSA-f535-mffv-3hgr`, `GHSA-gv25-jrv5-cqj3`,
+  `GHSA-hrrm-67rx-mcwv`, `GHSA-hv2m-4qpv-pj6g`, `GHSA-qgg8-6wx2-m7vw`, `GHSA-rh3m-7xvp-gfxc`, `GHSA-w7f5-c3qg-37r8`,
+  `GHSA-wp2c-2c4w-fhmv` et `GHSA-xhhj-2rrf-xx5c` (moyens) ; `GHSA-2jh6-r7qp-8fg4`, `GHSA-3rf5-v82h-xgqv` et
+  `GHSA-84qg-g3px-fp77` (faibles).
+
+### Ajouté
+
+- Les réglages du site dans une interface d'administration EasyAdmin : quand EasyAdminBundle 5.11 ou plus récent est
+  enregistré, `SettingsController` greffe la page des réglages du site sur chaque tableau de bord par `#[AdminRoute]`
+  (`admin_settings_site` sous un tableau de bord dont la route est `admin`), avec les mêmes sections, les mêmes rôles,
+  le même formulaire et le même aperçu, rendue dans `@PhilSettings/easyadmin/layout.html.twig` ; les liens entre les
+  sections et les redirections restent sur le tableau de bord. Les routes propres du bundle et les préférences
+  fonctionnent comme avant, sans EasyAdmin.
+- `SettingsAdmin::menuItem()`, le lien du menu du tableau de bord vers les réglages du site (`MenuItem::linkTo()` sur
+  l'action `site`), `SettingsAdmin::siteRoute()` et `SettingsAdmin::dashboardRoute()`, les routes d'une requête.
+
+### Modifié
+
+- `template` est le gabarit des pages hors d'un tableau de bord EasyAdmin ; sur un tableau de bord, les réglages du
+  site sont rendus dans `SettingsAdmin::LAYOUT`.
+- [Les pages de réglages](doc/fr/pages.md) décrivent les réglages du site dans une interface d'administration
+  EasyAdmin.
+
+## 0.2.3-alpha - 2026-12-08
 
 ### Modifié
 
