@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=15cc7b5e6491cc48d24b8db75830d20f3c367e478c9e8e61bc289ef3ab84fef7 -->
+<!-- phil-dev source-sha256=879a357eb0de1d81bf43bd8a4f89a351f9b0cc34786cae8ec44aa9b5770be67f -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,32 @@
 Tous les changements notables de `phil/settings-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.4.0-alpha - 2026-12-18
+
+### Sécurité
+
+- Un réglage qui contiendrait un secret est refusé à la construction du conteneur, avec le conseil de le garder dans
+  le coffre des secrets de Symfony (`secrets:set`) et de le lire par `%env()%` : celui déclaré `sensitive: true`, ou un
+  texte dont la clé nomme un mot de passe, un jeton, une clé, des identifiants ou un DSN. La table des réglages garde
+  ses valeurs lisibles, dans ses sauvegardes et ses exportations aussi. Un texte ainsi nommé qui ne contient aucun
+  secret se déclare `sensitive: false`.
+
+### Ajouté
+
+- `Settings::source()` et l'énumération `ValueSource` disent d'où vient une valeur : conservée, témoin d'un visiteur
+  ou valeur par défaut.
+- L'aperçu dit d'où vient chaque valeur, maintenant et une fois enregistrée : un réglage ramené à sa valeur par défaut
+  montre la valeur par défaut qui reprend la main. Le gabarit reçoit `current_source` et `proposed_source`, traduits
+  en anglais et en français.
+
+### Modifié
+
+- `SettingPreview` prend les provenances de ses deux valeurs, `currentSource` et `proposedSource`, en arguments
+  obligatoires.
+
+- Les dépendances de développement prennent `phil/notifications-bundle` 0.7, la version mineure publiée le 2026-12-16,
+  et aucune plus ancienne.
 
 ## 0.3.1-alpha - 2026-12-16
 

@@ -1,5 +1,7 @@
 # phil/settings-bundle
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/settings-bundle/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/settings-bundle)
+
 **Settings people change themselves, for Symfony.**
 
 phil/settings-bundle keeps the settings each user changes — their preferences — and those of the site, which the users
@@ -20,7 +22,8 @@ the system's media queries.
 | Display preferences for users and visitors, root attributes, Stimulus controller | Implemented and tested |
 | The notifications bundle's preferences, the privacy bundle's export and erasure | Implemented and tested |
 | Migrations of the stored values — rename, convert, default changed, remove —, versioned, by a command | Implemented and tested |
-| The preview of a section before saving | Implemented and tested |
+| The preview of a section before saving, with where each value comes from | Implemented and tested |
+| Secrets refused, with the advice to keep them in Symfony's secrets vault | Implemented and tested |
 | The site's settings behind SecurityBundle, in the functional suite | Implemented and tested |
 | The site's settings grafted on EasyAdmin's dashboards, with their menu link | Implemented, tested in a kernel with and without EasyAdmin |
 | The Flex recipe: the bundle, its configuration and its routes | Written in `recipe/0.1`, for the recipes repository of PHIL |
@@ -31,7 +34,7 @@ the system's media queries.
 |---|---|
 | [Installation](doc/installation.md) | Requirements, the recipe, the tables, the routes and the root element. |
 | [Configuration](doc/configuration.md) | Every option, with an example. |
-| [Settings](doc/settings.md) | Declaring, ordering, reading, writing, and the change events. |
+| [Settings](doc/settings.md) | Declaring, secrets, ordering, reading, writing, and the change events. |
 | [The settings pages](doc/pages.md) | The preferences and the site's settings, their forms, preview and template, and the site's settings in an EasyAdmin back office. |
 | [Display preferences](doc/display.md) | Theme, motion, contrast and text size, on the page and for visitors. |
 | [Notifications and privacy](doc/integrations.md) | The notification preferences, and the export and erasure of a person's settings. |
@@ -69,7 +72,7 @@ $settings->save(Subject::user($id), ['author.signature' => 'Ada']);
 
 ## Requirements
 
-PHP 8.5 or later, Symfony 8.2 or later with FrameworkBundle and TwigBundle, and Doctrine DBAL.
+PHP 8.5 or later, Symfony 8.2.2 or later with FrameworkBundle and TwigBundle, and Doctrine DBAL.
 
 ## Contributing
 
