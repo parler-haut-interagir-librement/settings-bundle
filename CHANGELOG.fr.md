@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=fc73d6168094dc48f2e421a5d2c9812e9b4143747a7689798f4b18afdc7863de -->
+<!-- phil-dev source-sha256=9379b258c943f71a8ce4b85395ccf99a18ec700752b560837ad2b60f7ebff00c -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,21 @@
 Tous les changements notables de `phil/settings-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.4.2-alpha - 2026-12-26
+
+### Modifié
+
+- Les dépendances de développement prennent `phil/notifications-bundle` 0.8, la version mineure qui sort avec lui, et
+  aucune plus ancienne.
+- Les dépendances de développement acceptent `phil/privacy-bundle` 0.7, la version mineure qu'ouvre sa branche
+  principale, ainsi que 0.6.
+- Les dépendances de développement nomment `phil/bench`, qui exécute les bancs d'essai.
+
+### Sécurité
+
+- Refuse `phil/notifications-bundle` avant la 0.8.0-alpha, sa dernière version de sécurité, quand il est installé ; les
+  versions antérieures ne sont plus acceptées.
 
 ## 0.4.1-alpha - 2026-12-22
 
